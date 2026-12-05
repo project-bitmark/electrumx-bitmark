@@ -2,7 +2,7 @@
 
 import pytest
 
-from electrumx.lib.coins import NameMixin
+from electrumx.lib.coins import BitmarkTestnet, NameMixin
 from electrumx.lib.script import OpCodes, Script
 
 
@@ -96,3 +96,14 @@ def test_name_mixin_interpret_name_prefix_wrong_ops(opcode):
 
     assert parsed_names is None
     assert parsed_address_script == script
+
+
+def test_bitmark_testnet_genesis_and_address_prefix():
+    # testnet4 header reconstructed from Bitmark Core's CTestNetParams.
+    header = bytes.fromhex(
+        "01000000" + "00" * 32
+        + "10bf1772f701c5fce5c73565a083b8afc023954dfd4f98f1025e25579a9fa4f3"
+        + "cd4e7c5bf0ff0f1e23c40200"
+    )
+    assert BitmarkTestnet.genesis_block(header) == header + bytes(1)
+    assert BitmarkTestnet.P2PKH_VERBYTE == bytes([130])

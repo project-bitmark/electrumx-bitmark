@@ -2973,11 +2973,11 @@ class BitmarkTestnet(Bitmark):
     NAME = "Bitmark"
     SHORTNAME = "tBTM"
     NET = "testnet"
-    P2PKH_VERBYTE = bytes.fromhex("6f")
+    P2PKH_VERBYTE = bytes.fromhex("82")
     P2SH_VERBYTES = (bytes.fromhex("c4"),)
-    # TODO: confirm against a live testnet node before relying on testnet.
-    GENESIS_HASH = ('00000000000000000000000000000000'
-                    '00000000000000000000000000000000')
+    # Bitmark Core CTestNetParams (testnet4).
+    GENESIS_HASH = ('45ccef675b070c6eae865e1fcd397825'
+                    '3ec52a960af9abbb91bd1d935513e5be')
     RPC_PORT = 19266
     REORG_LIMIT = 8000
 
